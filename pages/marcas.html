@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoInfo - Marcas de Automóveis</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* RESET E VARIÁVEIS GLOBAIS */
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c82333;
+            --secondary: #1e1e2f;
+            --secondary-light: #2a2a3a;
+            --dark: #0a0a0f;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gradient-primary: linear-gradient(135deg, #e63946 0%, #c82333 100%);
+            --gradient-dark: linear-gradient(135deg, #1e1e2f 0%, #2a2a3a 100%);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 25px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* HEADER MODERNO */
+        .main-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .main-header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 80%;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        /* HERO SECTION */
+        .hero-marcas {
+            margin-top: 80px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-marcas::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(230,57,70,0.3) 0%, rgba(30,30,47,0.3) 100%);
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-marcas h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-marcas p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* BUSCA AVANÇADA */
+        .busca-avancada {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            padding: 0 1rem;
+            position: relative;
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .busca-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .busca-box:hover,
+        .busca-box:focus-within {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-color: var(--primary);
+        }
+
+        .busca-box i {
+            padding: 1rem 1.5rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .busca-box input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .busca-box input:focus {
+            outline: none;
+        }
+
+        .busca-box button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .busca-box button:hover {
+            background: var(--primary-dark);
+            padding: 1rem 2.5rem;
+        }
+
+        /* ESTATÍSTICAS */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: -3rem auto 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 10;
+            animation: slideUp 1s ease 0.4s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            border-right: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FILTROS */
+        .filtros-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .filtro-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filtro-btn i {
+            font-size: 1rem;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.active {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* GRID DE MARCAS */
+        .marcas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .marca-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: cardAppear 0.6s ease;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .marca-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .marca-header {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .marca-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .marca-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 50%;
+            padding: 1rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marca-card:hover .marca-logo {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .marca-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marca-pais {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marca-body {
+            padding: 2rem;
+            color: var(--dark);
+        }
+
+        .marca-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover i {
+            color: white;
+        }
+
+        .info-item span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover span {
+            color: white;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-top: 0.3rem;
+        }
+
+        .marca-descricao {
+            color: var(--gray);
+            line-height: 1.6;
+            margin: 1.5rem 0;
+            font-style: italic;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .categorias-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .categoria-tag {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .modelos-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .modelo-tag {
+            background: var(--light);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .modelo-tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        .marca-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-marca {
+            flex: 1;
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-marca:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            flex: 1;
+            display: inline-block;
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* LOADING SPINNER */
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .hero-marcas h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                margin: -2rem 1rem 2rem;
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(0,0,0,0.1);
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+
+            .marcas-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+
+            .marca-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filtros-container {
+                padding: 0 1rem;
+            }
+
+            .filtro-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-marcas h1 {
+                font-size: 2rem;
+            }
+
+            .hero-marcas p {
+                font-size: 1rem;
+            }
+
+            .busca-box {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+
+            .busca-box button {
+                padding: 1rem;
+            }
+        }
+
+        /* ANIMAÇÕES ADICIONAIS */
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .glow-animation {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(230,57,70,0.3); }
+            50% { box-shadow: 0 0 30px rgba(230,57,70,0.6); }
+        }
+
+        /* TOOLTIPS */
+        [data-tooltip] {
+            position: relative;
+            cursor: pointer;
+        }
+
+        [data-tooltip]:before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1rem;
+            background: var(--dark);
+            color: white;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        [data-tooltip]:hover:before {
+            opacity: 1;
+            visibility: visible;
+            bottom: 120%;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header" id="mainHeader">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>AutoInfo</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="marcas.html" class="active">Marcas</a></li>
+                <li><a href="modelos.html">Modelos</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="comparador.html">Comparador</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-marcas">
+            <div class="hero-content">
+                <h1>Descubra as Melhores Marcas</h1>
+                <p>Explore a história, os modelos e as inovações das maiores fabricantes do mundo</p>
+                
+                <div class="busca-avancada">
+                    <div class="busca-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="buscaMarca" placeholder="Busque por marca, país, descrição...">
+                        <button id="btnBusca"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-item">
+                <div class="stat-number" id="totalMarcas">0</div>
+                <div class="stat-label">Marcas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalModelos">0</div>
+                <div class="stat-label">Modelos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalPaises">0</div>
+                <div class="stat-label">Países</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalCategorias">0</div>
+                <div class="stat-label">Categorias</div>
+            </div>
+        </div>
+
+        <!-- Filtros Rápidos -->
+        <div class="filtros-container" id="filtrosContainer">
+            <button class="filtro-btn active" data-filtro="todos">
+                <i class="fas fa-globe"></i> Todos
+            </button>
+            <button class="filtro-btn" data-filtro="Italia">
+                <i class="fas fa-flag"></i> Itália
+            </button>
+            <button class="filtro-btn" data-filtro="Alemanha">
+                <i class="fas fa-flag"></i> Alemanha
+            </button>
+            <button class="filtro-btn" data-filtro="Japão">
+                <i class="fas fa-flag"></i> Japão
+            </button>
+            <button class="filtro-btn" data-filtro="EUA">
+                <i class="fas fa-flag"></i> EUA
+            </button>
+            <button class="filtro-btn" data-filtro="Inglaterra">
+                <i class="fas fa-flag"></i> Inglaterra
+            </button>
+            <button class="filtro-btn" data-filtro="França">
+                <i class="fas fa-flag"></i> França
+            </button>
+            <button class="filtro-btn" data-filtro="Supercarros">
+                <i class="fas fa-rocket"></i> Supercarros
+            </button>
+            <button class="filtro-btn" data-filtro="SUVs">
+                <i class="fas fa-car-side"></i> SUVs
+            </button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Grid de Marcas -->
+        <div id="marcasContainer" class="marcas-grid"></div>
+
+        <!-- Modal de Detalhes -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AutoInfo</h3>
+                <p>Seu portal completo sobre o mundo automotivo. Informação, paixão e tecnologia sobre rodas.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul style="list-style: none;">
+                    <li><a href="../index.html" style="color: white; text-decoration: none;">Home</a></li>
+                    <li><a href="marcas.html" style="color: white; text-decoration: none;">Marcas</a></li>
+                    <li><a href="modelos.html" style="color: white; text-decoration: none;">Modelos</a></li>
+                    <li><a href="comparador.html" style="color: white; text-decoration: none;">Comparador</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p><i class="fas fa-envelope"></i> contato@autoinfo.com</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-map-marker"></i> São Paulo, SP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AutoInfo - Todos os direitos reservados. Desenvolvido com <i class="fas fa-heart" style="color: var(--primary);"></i> para amantes de carros.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // Variáveis globais
+        let dadosCompletos = null;
+        let marcasFiltradas = [];
+        
+        // Efeito de scroll no header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Carregar dados
+        fetch('../data/carros.json')
+            .then(response => response.json())
+            .then(data => {
+                dadosCompletos = data;
+                marcasFiltradas = data.marcas;
+                
+                // Esconder loading
+                document.getElementById('loadingSpinner').style.display = 'none';
+                
+                // Atualizar estatísticas
+                atualizarEstatisticas(data);
+                
+                // Renderizar marcas
+                renderizarMarcas(data.marcas);
+                
+                // Configurar busca
+                configurarBusca(data);
+                
+                // Configurar filtros
+                configurarFiltros(data);
+            })
+            .catch(error => {
+                console.error('Erro ao carregar dados:', error);
+                document.getElementById('loadingSpinner').innerHTML = `
+                    <div style="text-align: center; color: white;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem;"></i>
+                        <p>Erro ao carregar dados. Tente novamente.</p>
+                    </div>
+                `;
+            });
+
+        function atualizarEstatisticas(data) {
+            document.getElementById('totalMarcas').textContent = data.marcas.length;
+            document.getElementById('totalModelos').textContent = data.modelos.length;
+            
+            const paises = [...new Set(data.marcas.map(m => m.pais))];
+            document.getElementById('totalPaises').textContent = paises.length;
+            
+            const categorias = [...new Set(data.marcas.flatMap(m => m.categorias || []))];
+            document.getElementById('totalCategorias').textContent = categorias.length;
+        }
+
+        function renderizarMarcas(marcas) {
+            const container = document.getElementById('marcasContainer');
+            
+            if (marcas.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: white; border-radius: 20px;">
+                        <i class="fas fa-search" style="font-size: 4rem; color: var(--primary);"></i>
+                        <h3 style="margin: 1rem 0; color: var(--dark);">Nenhuma marca encontrada</h3>
+                        <p style="color: var(--gray);">Tente buscar por outro termo ou limpe os filtros.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = marcas.map((marca, index) => `
+                <div class="marca-card" style="animation-delay: ${index * 0.1}s">
+                    <div class="marca-header">
+                        <img src="${marca.logo}" alt="${marca.nome}" class="marca-logo" 
+                             onerror="this.src='https://via.placeholder.com/120?text=${marca.nome.charAt(0)}'">
+                        <h2>${marca.nome}</h2>
+                        <span class="marca-pais"><i class="fas fa-map-marker-alt"></i> ${marca.pais}</span>
+                    </div>
+                    <div class="marca-body">
+                        <div class="marca-info-grid">
+                            <div class="info-item" data-tooltip="Ano de fundação">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Fundação</span>
+                                <strong>${marca.fundacao}</strong>
+                            </div>
+                            <div class="info-item" data-tooltip="Fundador">
+                                <i class="fas fa-user"></i>
+                                <span>Fundador</span>
+                                <strong>${marca.fundador.split(' ')[0]}</strong>
+                            </div>
+                        </div>
+                        
+                        <p class="marca-descricao">"${marca.descricao}"</p>
+                        
+                        ${marca.categorias ? `
+                            <div class="categorias-tags">
+                                ${marca.categorias.map(cat => `<span class="categoria-tag">${cat}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        <div class="modelos-tags">
+                            ${marca.modelos.slice(0, 5).map(modelo => `<span class="modelo-tag">${modelo}</span>`).join('')}
+                            ${marca.modelos.length > 5 ? `<span class="modelo-tag">+${marca.modelos.length - 5}</span>` : ''}
+                        </div>
+                        
+                        <div class="marca-footer">
+                            <a href="modelos.html?marca=${marca.nome}" class="btn-marca">
+                                <i class="fas fa-car"></i> Ver Modelos
+                            </a>
+                            <button class="btn-outline" onclick="mostrarDetalhes('${marca.nome}')">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function configurarBusca(data) {
+            const inputBusca = document.getElementById('buscaMarca');
+            const btnBusca = document.getElementById('btnBusca');
+            
+            function realizarBusca() {
+                const termo = inputBusca.value.toLowerCase().trim();
+                
+                if (termo === '') {
+                    marcasFiltradas = data.marcas;
+                } else {
+                    marcasFiltradas = data.marcas.filter(marca => 
+                        marca.nome.toLowerCase().includes(termo) ||
+                        marca.pais.toLowerCase().includes(termo) ||
+                        marca.descricao.toLowerCase().includes(termo) ||
+                        marca.fundador.toLowerCase().includes(termo) ||
+                        (marca.modelos && marca.modelos.some(m => m.toLowerCase().includes(termo)))
+                    );
+                }
+                
+                renderizarMarcas(marcasFiltradas);
+            }
+            
+            inputBusca.addEventListener('input', realizarBusca);
+            btnBusca.addEventListener('click', realizarBusca);
+            
+            inputBusca.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') realizarBusca();
+            });
+        }
+
+        function configurarFiltros(data) {
+            const botoes = document.querySelectorAll('.filtro-btn');
+            
+            botoes.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remover active de todos
+                    botoes.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filtro = this.dataset.filtro;
+                    
+                    if (filtro === 'todos') {
+                        marcasFiltradas = data.marcas;
+                    } else {
+                        marcasFiltradas = data.marcas.filter(marca => 
+                            marca.pais === filtro || 
+                            (marca.categorias && marca.categorias.includes(filtro))
+                        );
+                    }
+                    
+                    renderizarMarcas(marcasFiltradas);
+                });
+            });
+        }
+
+        function mostrarDetalhes(nomeMarca) {
+            const marca = dadosCompletos.marcas.find(m => m.nome === nomeMarca);
+            const modelosMarca = dadosCompletos.modelos.filter(m => m.marca === nomeMarca);
+            
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <h2 style="color: var(--secondary); margin-bottom: 1rem;">${marca.nome}</h2>
+                <img src="${marca.logo_branca || marca.logo}" alt="${marca.nome}" style="max-width: 200px; margin: 0 auto 1rem; display: block;">
+                <p style="color: var(--gray); margin-bottom: 1rem;">${marca.descricao}</p>
+                
+                <h3 style="color: var(--secondary); margin: 1rem 0;">Modelos em Destaque</h3>
+                <div style="display: grid; gap: 0.5rem;">
+                    ${modelosMarca.slice(0, 3).map(m => `
+                        <div style="padding: 0.5rem; background: var(--light); border-radius: 5px;">
+                            <strong>${m.nome}</strong> - ${m.potencia}
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <button onclick="fecharModal()" class="btn-marca" style="margin-top: 1rem; width: 100%;">
+                    Fechar
+                </button>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function fecharModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharModal();
+            }
+        });
+
+        // Fechar modal ao clicar fora
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modal')) {
+                fecharModal();
+            }
+        });
+
+        // Animação do contador
+        function animarNumero(elemento, valor) {
+            let atual = 0;
+            const incremento = valor / 50;
+            const timer = setInterval(() => {
+                atual += incremento;
+                if (atual >= valor) {
+                    elemento.textContent = valor;
+                    clearInterval(timer);
+                } else {
+                    elemento.textContent = Math.floor(atual);
+                }
+            }, 20);
+        }
+
+        // Menu mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoInfo - Comparador de Modelos</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .comparador-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .selecao-modelos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .select-wrapper {
+            position: relative;
+        }
+        
+        .select-wrapper select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            appearance: none;
+            background: white;
+        }
+        
+        .select-wrapper i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+        
+        .comparador-tabela {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        
+        .comparador-linha {
+            display: grid;
+            grid-template-columns: 200px repeat(3, 1fr);
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparador-linha:last-child {
+            border-bottom: none;
+        }
+        
+        .comparador-linha.header {
+            background: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .comparador-celula {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .comparador-celula:first-child {
+            background: var(--bg-light);
+            font-weight: bold;
+            justify-content: flex-start;
+        }
+        
+        .modelo-imagem-compacta {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .btn-remover {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .btn-remover:hover {
+            background: #c82333;
+        }
+        
+        .vantagem-item {
+            color: #28a745;
+        }
+        
+        .desvantagem-item {
+            color: #dc3545;
+        }
+        
+        .vazio-container {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .vazio-container i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .vazio-container h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>AutoInfo</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="marcas.html">Marcas</a></li>
+                <li><a href="modelos.html">Modelos</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="comparador.html" class="active">Comparador</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <section class="page-header">
+            <h1>Comparador de Modelos</h1>
+            <p>Compare até 3 modelos lado a lado e escolha o ideal para você</p>
+        </section>
+
+        <div class="comparador-container">
+            <div id="selecaoContainer" class="selecao-modelos">
+                <!-- Selects serão gerados aqui -->
+            </div>
+
+            <div id="comparadorVazio" class="vazio-container" style="display: none;">
+                <i class="fas fa-balance-scale"></i>
+                <h3>Nenhum modelo selecionado</h3>
+                <p>Adicione modelos à comparação na página de Modelos ou use os selects acima</p>
+                <a href="modelos.html" class="btn" style="margin-top: 1rem;">Ver Modelos</a>
+            </div>
+
+            <div id="tabelaComparador" class="comparador-tabela" style="display: none;">
+                <!-- Tabela será preenchida aqui -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- mesmo footer -->
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        let modelosData = [];
+        let comparadorIds = [];
+        
+        fetch('../data/carros.json')
+            .then(response => response.json())
+            .then(data => {
+                modelosData = data.modelos;
+                carregarComparador();
+            });
+        
+        function carregarComparador() {
+            comparadorIds = JSON.parse(localStorage.getItem('comparador') || '[]');
+            gerarSelects();
+            
+            if (comparadorIds.length > 0) {
+                mostrarComparador();
+            } else {
+                document.getElementById('comparadorVazio').style.display = 'block';
+                document.getElementById('tabelaComparador').style.display = 'none';
+            }
+        }
+        
+        function gerarSelects() {
+            const container = document.getElementById('selecaoContainer');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 3; i++) {
+                const selectWrapper = document.createElement('div');
+                selectWrapper.className = 'select-wrapper';
+                
+                const select = document.createElement('select');
+                select.id = `selectModelo${i}`;
+                select.onchange = () => mudarModelo(i, select.value);
+                
+                // Opção vazia
+                const optionVazia = document.createElement('option');
+                optionVazia.value = '';
+                optionVazia.textContent = `Selecione o modelo ${i + 1}`;
+                select.appendChild(optionVazia);
+                
+                // Adicionar todos os modelos
+                modelosData.forEach(modelo => {
+                    const option = document.createElement('option');
+                    option.value = modelo.id;
+                    option.textContent = `${modelo.marca} ${modelo.nome}`;
+                    
+                    // Selecionar se estiver no comparador
+                    if (comparadorIds[i] === modelo.id) {
+                        option.selected = true;
+                    }
+                    
+                    select.appendChild(option);
+                });
+                
+                selectWrapper.appendChild(select);
+                selectWrapper.innerHTML += '<i class="fas fa-chevron-down"></i>';
+                container.appendChild(selectWrapper);
+            }
+        }
+        
+        function mudarModelo(posicao, modeloId) {
+            if (modeloId) {
+                modeloId = parseInt(modeloId);
+                
+                // Verificar se já existe em outra posição
+                const existe = comparadorIds.some((id, index) => index !== posicao && id === modeloId);
+                
+                if (existe) {
+                    alert('Este modelo já está sendo comparado!');
+                    // Reverter seleção
+                    document.getElementById(`selectModelo${posicao}`).value = comparadorIds[posicao] || '';
+                    return;
+                }
+                
+                comparadorIds[posicao] = modeloId;
+            } else {
+                comparadorIds.splice(posicao, 1);
+            }
+            
+            // Filtrar valores undefined
+            comparadorIds = comparadorIds.filter(id => id !== undefined && id !== null);
+            
+            localStorage.setItem('comparador', JSON.stringify(comparadorIds));
+            
+            if (comparadorIds.length > 0) {
+                mostrarComparador();
+            } else {
+                document.getElementById('comparadorVazio').style.display = 'block';
+                document.getElementById('tabelaComparador').style.display = 'none';
+            }
+            
+            gerarSelects();
+        }
+        
+        function mostrarComparador() {
+            const modelosComparar = comparadorIds
+                .map(id => modelosData.find(m => m.id === id))
+                .filter(m => m);
+            
+            document.getElementById('comparadorVazio').style.display = 'none';
+            document.getElementById('tabelaComparador').style.display = 'block';
+            
+            const tabela = document.getElementById('tabelaComparador');
+            
+            // Função para extrair valor numérico do preço
+            function extrairPreco(preco) {
+                return parseFloat(preco.replace('R$ ', '').replace(/\./g, ''));
+            }
+            
+            // Encontrar melhor em cada categoria
+            const melhorPreco = Math.min(...modelosComparar.map(m => extrairPreco(m.preco)));
+            const melhorPotencia = Math.max(...modelosComparar.map(m => parseInt(m.potencia)));
+            const melhorAceleracao = Math.min(...modelosComparar.map(m => parseFloat(m.aceleracao)));
+            
+            tabela.innerHTML = `
+                <!-- Header com imagens -->
+                <div class="comparador-linha header">
+                    <div class="comparador-celula">Especificações</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">
+                            <img src="${m.imagem}" alt="${m.nome}" class="modelo-imagem-compacta">
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <!-- Nome do modelo -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Modelo</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">
+                            <strong>${m.marca} ${m.nome}</strong>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <!-- Marca -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Marca</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">${m.marca}</div>
+                    `).join('')}
+                </div>
+                
+                <!-- Categoria -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Categoria</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">
+                            <span class="modelo-categoria">${m.categoria}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <!-- Ano -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Ano</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">${m.ano}</div>
+                    `).join('')}
+                </div>
+                
+                <!-- Motor -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Motor</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">${m.motor}</div>
+                    `).join('')}
+                </div>
+                
+                <!-- Potência -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Potência</div>
+                    ${modelosComparar.map(m => {
+                        const pot = parseInt(m.potencia);
+                        const destaque = pot === melhorPotencia ? 'vantagem-item' : '';
+                        return `<div class="comparador-celula ${destaque}"><strong>${m.potencia}</strong></div>`;
+                    }).join('')}
+                </div>
+                
+                <!-- Aceleração -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">0-100 km/h</div>
+                    ${modelosComparar.map(m => {
+                        const ace = parseFloat(m.aceleracao);
+                        const destaque = ace === melhorAceleracao ? 'vantagem-item' : '';
+                        return `<div class="comparador-celula ${destaque}"><strong>${m.aceleracao}</strong></div>`;
+                    }).join('')}
+                </div>
+                
+                <!-- Vel. Máxima -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Velocidade Máx.</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">${m.velocidade_max}</div>
+                    `).join('')}
+                </div>
+                
+                <!-- Preço -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Preço</div>
+                    ${modelosComparar.map(m => {
+                        const preco = extrairPreco(m.preco);
+                        const destaque = preco === melhorPreco ? 'vantagem-item' : '';
+                        return `<div class="comparador-celula ${destaque}"><strong>${m.preco}</strong></div>`;
+                    }).join('')}
+                </div>
+                
+                <!-- Ações -->
+                <div class="comparador-linha">
+                    <div class="comparador-celula">Ações</div>
+                    ${modelosComparar.map(m => `
+                        <div class="comparador-celula">
+                            <button class="btn-remover" onclick="removerModelo(${m.id})">
+                                <i class="fas fa-trash"></i> Remover
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        function removerModelo(id) {
+            comparadorIds = comparadorIds.filter(modeloId => modeloId !== id);
+            localStorage.setItem('comparador', JSON.stringify(comparadorIds));
+            carregarComparador();
+        }
+    </script>
+</body>
+</html>

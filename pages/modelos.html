@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoInfo - Modelos de Carros</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .filtros-container {
+            background: var(--bg-light);
+            padding: 2rem 5%;
+            margin: 2rem 0;
+        }
+        
+        .filtros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .filtro-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filtro-group label {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .filtro-group select, .filtro-group input {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .modelos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+        }
+        
+        .modelo-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .modelo-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .modelo-imagem {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .modelo-info {
+            padding: 1.5rem;
+        }
+        
+        .modelo-titulo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .modelo-titulo h3 {
+            color: var(--secondary-color);
+        }
+        
+        .modelo-categoria {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .modelo-especificacoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .spec-item {
+            text-align: center;
+            padding: 0.5rem;
+            background: var(--bg-light);
+            border-radius: 5px;
+        }
+        
+        .spec-item i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-item span {
+            display: block;
+            font-weight: bold;
+        }
+        
+        .spec-item small {
+            color: #666;
+        }
+        
+        .modelo-preco {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .btn-comparar {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-comparar:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>AutoInfo</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="marcas.html">Marcas</a></li>
+                <li><a href="modelos.html" class="active">Modelos</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="comparador.html">Comparador</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <section class="page-header">
+            <h1>Modelos de Automóveis</h1>
+            <p>Explore os mais diversos modelos, de clássicos a superesportivos</p>
+        </section>
+
+        <section class="filtros-container">
+            <div class="filtros-grid">
+                <div class="filtro-group">
+                    <label><i class="fas fa-search"></i> Buscar</label>
+                    <input type="text" id="buscaModelo" placeholder="Nome do modelo...">
+                </div>
+                
+                <div class="filtro-group">
+                    <label><i class="fas fa-tag"></i> Marca</label>
+                    <select id="filtroMarca">
+                        <option value="">Todas as marcas</option>
+                    </select>
+                </div>
+                
+                <div class="filtro-group">
+                    <label><i class="fas fa-car"></i> Categoria</label>
+                    <select id="filtroCategoria">
+                        <option value="">Todas as categorias</option>
+                        <option value="Esportivo">Esportivo</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Sedã">Sedã</option>
+                        <option value="Luxo">Luxo</option>
+                    </select>
+                </div>
+                
+                <div class="filtro-group">
+                    <label><i class="fas fa-sort"></i> Ordenar por</label>
+                    <select id="ordenarPor">
+                        <option value="nome">Nome</option>
+                        <option value="preco-menor">Menor preço</option>
+                        <option value="preco-maior">Maior preço</option>
+                        <option value="potencia">Potência</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div id="modelosContainer" class="modelos-grid">
+            <!-- Modelos serão carregados aqui -->
+        </div>
+    </main>
+
+    <footer>
+        <!-- mesmo footer -->
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        let modelosData = [];
+        
+        fetch('../data/carros.json')
+            .then(response => response.json())
+            .then(data => {
+                modelosData = data.modelos;
+                
+                // Popular filtro de marcas
+                const marcas = [...new Set(modelosData.map(m => m.marca))];
+                const selectMarca = document.getElementById('filtroMarca');
+                marcas.forEach(marca => {
+                    selectMarca.innerHTML += `<option value="${marca}">${marca}</option>`;
+                });
+                
+                renderModelos(modelosData);
+            });
+        
+        function renderModelos(modelos) {
+            const container = document.getElementById('modelosContainer');
+            container.innerHTML = modelos.map(modelo => `
+                <div class="modelo-card">
+                    <img src="${modelo.imagem}" alt="${modelo.nome}" class="modelo-imagem">
+                    <div class="modelo-info">
+                        <div class="modelo-titulo">
+                            <h3>${modelo.nome}</h3>
+                            <span class="modelo-categoria">${modelo.categoria}</span>
+                        </div>
+                        <p>${modelo.descricao}</p>
+                        <div class="modelo-especificacoes">
+                            <div class="spec-item">
+                                <i class="fas fa-engine"></i>
+                                <span>${modelo.motor}</span>
+                                <small>Motor</small>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>${modelo.potencia}</span>
+                                <small>Potência</small>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${modelo.aceleracao}</span>
+                                <small>0-100 km/h</small>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-speedometer"></i>
+                                <span>${modelo.velocidade_max}</span>
+                                <small>Máxima</small>
+                            </div>
+                        </div>
+                        <div class="modelo-preco">${modelo.preco}</div>
+                        <button class="btn-comparar" onclick="adicionarComparador(${modelo.id})">
+                            <i class="fas fa-balance-scale"></i> Comparar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Sistema de busca e filtros
+        document.getElementById('buscaModelo').addEventListener('input', filtrarModelos);
+        document.getElementById('filtroMarca').addEventListener('change', filtrarModelos);
+        document.getElementById('filtroCategoria').addEventListener('change', filtrarModelos);
+        document.getElementById('ordenarPor').addEventListener('change', filtrarModelos);
+        
+        function filtrarModelos() {
+            let modelosFiltrados = [...modelosData];
+            
+            const termoBusca = document.getElementById('buscaModelo').value.toLowerCase();
+            const marca = document.getElementById('filtroMarca').value;
+            const categoria = document.getElementById('filtroCategoria').value;
+            const ordenacao = document.getElementById('ordenarPor').value;
+            
+            // Filtro por busca
+            if (termoBusca) {
+                modelosFiltrados = modelosFiltrados.filter(m => 
+                    m.nome.toLowerCase().includes(termoBusca) ||
+                    m.marca.toLowerCase().includes(termoBusca)
+                );
+            }
+            
+            // Filtro por marca
+            if (marca) {
+                modelosFiltrados = modelosFiltrados.filter(m => m.marca === marca);
+            }
+            
+            // Filtro por categoria
+            if (categoria) {
+                modelosFiltrados = modelosFiltrados.filter(m => m.categoria === categoria);
+            }
+            
+            // Ordenação
+            if (ordenacao === 'preco-menor') {
+                modelosFiltrados.sort((a, b) => {
+                    const precoA = parseFloat(a.preco.replace('R$ ', '').replace(/\./g, ''));
+                    const precoB = parseFloat(b.preco.replace('R$ ', '').replace(/\./g, ''));
+                    return precoA - precoB;
+                });
+            } else if (ordenacao === 'preco-maior') {
+                modelosFiltrados.sort((a, b) => {
+                    const precoA = parseFloat(a.preco.replace('R$ ', '').replace(/\./g, ''));
+                    const precoB = parseFloat(b.preco.replace('R$ ', '').replace(/\./g, ''));
+                    return precoB - precoA;
+                });
+            } else if (ordenacao === 'potencia') {
+                modelosFiltrados.sort((a, b) => {
+                    const potA = parseInt(a.potencia);
+                    const potB = parseInt(b.potencia);
+                    return potB - potA;
+                });
+            } else {
+                modelosFiltrados.sort((a, b) => a.nome.localeCompare(b.nome));
+            }
+            
+            renderModelos(modelosFiltrados);
+        }
+        
+        // Função para adicionar ao comparador (usando localStorage)
+        function adicionarComparador(id) {
+            let comparador = JSON.parse(localStorage.getItem('comparador') || '[]');
+            
+            if (!comparador.includes(id)) {
+                if (comparador.length < 3) {
+                    comparador.push(id);
+                    localStorage.setItem('comparador', JSON.stringify(comparador));
+                    alert('Modelo adicionado ao comparador!');
+                } else {
+                    alert('Você pode comparar no máximo 3 modelos por vez. Remova alguns para adicionar mais.');
+                }
+            } else {
+                alert('Este modelo já está no comparador!');
+            }
+        }
+    </script>
+</body>
+</html>

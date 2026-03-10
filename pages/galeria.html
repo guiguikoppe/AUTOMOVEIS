@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoInfo - Galeria de Carros</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .galeria-container {
+            padding: 2rem 5%;
+        }
+        
+        .galeria-filtros {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .filtro-btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            background: var(--bg-light);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .filtro-btn:hover,
+        .filtro-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .galeria-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 16/9;
+        }
+        
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .galeria-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .galeria-item:hover .galeria-overlay {
+            transform: translateY(0);
+        }
+        
+        .galeria-overlay h3 {
+            margin-bottom: 0.3rem;
+        }
+        
+        .galeria-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            padding: 1rem;
+        }
+        
+        .modal-prev {
+            left: -60px;
+        }
+        
+        .modal-next {
+            right: -60px;
+        }
+        
+        @media (max-width: 768px) {
+            .modal-prev {
+                left: 10px;
+            }
+            
+            .modal-next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>AutoInfo</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="marcas.html">Marcas</a></li>
+                <li><a href="modelos.html">Modelos</a></li>
+                <li><a href="galeria.html" class="active">Galeria</a></li>
+                <li><a href="comparador.html">Comparador</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <section class="page-header">
+            <h1>Galeria de Carros</h1>
+            <p>As mais belas imagens do mundo automotivo</p>
+        </section>
+
+        <div class="galeria-filtros">
+            <button class="filtro-btn active" data-filtro="todos">Todos</button>
+            <button class="filtro-btn" data-filtro="Esportivo">Esportivos</button>
+            <button class="filtro-btn" data-filtro="SUV">SUVs</button>
+            <button class="filtro-btn" data-filtro="Sedã">Sedãs</button>
+            <button class="filtro-btn" data-filtro="Luxo">Luxo</button>
+        </div>
+
+        <div class="galeria-container">
+            <div id="galeriaGrid" class="galeria-grid">
+                <!-- Imagens serão carregadas aqui -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <span class="modal-nav modal-prev">&#10094;</span>
+            <img id="modalImage" src="" alt="">
+            <span class="modal-nav modal-next">&#10095;</span>
+        </div>
+    </div>
+
+    <footer>
+        <!-- mesmo footer -->
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        let imagensGaleria = [];
+        let imagemAtual = 0;
+        
+        fetch('../data/carros.json')
+            .then(response => response.json())
+            .then(data => {
+                imagensGaleria = data.modelos.map((modelo, index) => ({
+                    id: index,
+                    src: modelo.imagem,
+                    titulo: modelo.nome,
+                    descricao: `${modelo.marca} • ${modelo.categoria} • ${modelo.potencia}`,
+                    categoria: modelo.categoria
+                }));
+                
+                renderGaleria(imagensGaleria);
+            });
+        
+        function renderGaleria(imagens) {
+            const grid = document.getElementById('galeriaGrid');
+            grid.innerHTML = imagens.map((img, index) => `
+                <div class="galeria-item" data-index="${index}">
+                    <img src="${img.src}" alt="${img.titulo}">
+                    <div class="galeria-overlay">
+                        <h3>${img.titulo}</h3>
+                        <p>${img.descricao}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Adicionar evento de clique para abrir modal
+            document.querySelectorAll('.galeria-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    abrirModal(index);
+                });
+            });
+        }
+        
+        // Filtros
+        document.querySelectorAll('.filtro-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filtro = this.dataset.filtro;
+                const imagensFiltradas = filtro === 'todos' 
+                    ? imagensGaleria 
+                    : imagensGaleria.filter(img => img.categoria === filtro);
+                
+                renderGaleria(imagensFiltradas);
+            });
+        });
+        
+        // Modal
+        const modal = document.getElementById('modal');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.querySelector('.modal-close');
+        const modalPrev = document.querySelector('.modal-prev');
+        const modalNext = document.querySelector('.modal-next');
+        
+        function abrirModal(index) {
+            imagemAtual = index;
+            modalImage.src = imagensGaleria[index].src;
+            modal.classList.add('active');
+        }
+        
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+        
+        modalPrev.addEventListener('click', () => {
+            imagemAtual = (imagemAtual - 1 + imagensGaleria.length) % imagensGaleria.length;
+            modalImage.src = imagensGaleria[imagemAtual].src;
+        });
+        
+        modalNext.addEventListener('click', () => {
+            imagemAtual = (imagemAtual + 1) % imagensGaleria.length;
+            modalImage.src = imagensGaleria[imagemAtual].src;
+        });
+        
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+            } else if (e.key === 'ArrowLeft' && modal.classList.contains('active')) {
+                modalPrev.click();
+            } else if (e.key === 'ArrowRight' && modal.classList.contains('active')) {
+                modalNext.click();
+            }
+        });
+        
+        // Fechar ao clicar fora da imagem
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

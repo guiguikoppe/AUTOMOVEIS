@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoInfo - Notícias Automotivas</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .noticias-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .noticia-destaque {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .noticia-destaque-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .noticia-destaque-conteudo {
+            padding: 2rem;
+        }
+        
+        .noticia-destaque-conteudo h2 {
+            font-size: 2rem;
+            margin: 1rem 0;
+            color: var(--secondary-color);
+        }
+        
+        .noticia-meta {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+        
+        .noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .noticia-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .noticia-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .noticia-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .noticia-card-conteudo {
+            padding: 1.5rem;
+        }
+        
+        .noticia-card-conteudo h3 {
+            margin: 0.5rem 0;
+            color: var(--secondary-color);
+        }
+        
+        .noticia-card-conteudo p {
+            color: #666;
+            margin: 1rem 0;
+        }
+        
+        .noticia-categoria {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-leia-mais {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        
+        .btn-leia-mais:hover {
+            text-decoration: underline;
+        }
+        
+        .newsletter {
+            background: var(--secondary-color);
+            color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+        }
+        
+        .newsletter form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 2rem auto 0;
+        }
+        
+        .newsletter input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .newsletter button {
+            padding: 1rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>AutoInfo</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="marcas.html">Marcas</a></li>
+                <li><a href="modelos.html">Modelos</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="comparador.html">Comparador</a></li>
+                <li><a href="noticias.html" class="active">Notícias</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <section class="page-header">
+            <h1>Notícias Automotivas</h1>
+            <p>Fique por dentro das últimas novidades do mundo dos carros</p>
+        </section>
+
+        <div class="noticias-container">
+            <!-- Notícia em destaque -->
+            <article class="noticia-destaque">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                     alt="Carro elétrico" class="noticia-destaque-img">
+                <div class="noticia-destaque-conteudo">
+                    <span class="noticia-categoria">Lançamento</span>
+                    <h2>Nova geração de carros elétricos promete revolucionar o mercado</h2>
+                    <div class="noticia-meta">
+                        <span><i class="far fa-calendar"></i> 15/03/2024</span>
+                        <span><i class="far fa-clock"></i> 5 min de leitura</span>
+                    </div>
+                    <p>As principais montadoras anunciaram uma nova geração de veículos elétricos com autonomia recorde de 1000 km e recarga ultrarrápida. A tecnologia promete tornar os carros elétricos mais acessíveis e práticos para o dia a dia.</p>
+                    <a href="#" class="btn">Leia mais</a>
+                </div>
+            </article>
+
+            <!-- Grid de notícias -->
+            <h2 style="margin: 2rem 0;">Últimas notícias</h2>
+            <div class="noticias-grid">
+                <!-- Notícia 1 -->
+                <article class="noticia-card">
+                    <img src="https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Ferrari" class="noticia-card-img">
+                    <div class="noticia-card-conteudo">
+                        <span class="noticia-categoria">Superesportivos</span>
+                        <h3>Ferrari apresenta novo modelo com motor V12</h3>
+                        <div class="noticia-meta">
+                            <span><i class="far fa-calendar"></i> 14/03/2024</span>
+                        </div>
+                        <p>A Ferrari revelou seu mais novo superesportivo com motor V12 aspirado de mais de 800 cv, em homenagem aos 75 anos da marca.</p>
+                        <a href="#" class="btn-leia-mais">Leia mais →</a>
+                    </div>
+                </article>
+
+                <!-- Notícia 2 -->
+                <article class="noticia-card">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Porsche" class="noticia-card-img">
+                    <div class="noticia-card-conteudo">
+                        <span class="noticia-categoria">Tecnologia</span>
+                        <h3>Porsche testa direção autônoma em pistas</h3>
+                        <div class="noticia-meta">
+                            <span><i class="far fa-calendar"></i> 13/03/2024</span>
+                        </div>
+                        <p>A Porsche está desenvolvendo um sistema de direção autônoma focado em desempenho em pistas, permitindo que o carro aprenda com pilotos profissionais.</p>
+                        <a href="#" class="btn-leia-mais">Leia mais →</a>
+                    </div>
+                </article>
+
+                <!-- Notícia 3 -->
+                <article class="noticia-card">
+                    <img src="https://images.unsplash.com/photo-1606220838315-056192d5e927?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Toyota" class="noticia-card-img">
+                    <div class="noticia-card-conteudo">
+                        <span class="noticia-categoria">SUVs</span>
+                        <h3>Toyota anuncia novo SW4 com design renovado</h3>
+                        <div class="noticia-meta">
+                            <span><i class="far fa-calendar"></i> 12/03/2024</span>
+                        </div>
+                        <p>A nova geração do Toyota SW4 chega com visual mais agressivo, interior luxuoso e motorização híbrida. Confira todos os detalhes.</p>
+                        <a href="#" class="btn-leia-mais">Leia mais →</a>
+                    </div>
+                </article>
+
+                <!-- Notícia 4 -->
+                <article class="noticia-card">
+                    <img src="https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="BMW" class="noticia-card-img">
+                    <div class="noticia-card-conteudo">
+                        <span class="noticia-categoria">Lançamento</span>
+                        <h3>BMW M5 2025 será híbrido com mais de 700 cv</h3>
+                        <div class="noticia-meta">
+                            <span><i class="far fa-calendar"></i> 11/03/2024</span>
+                        </div>
+                        <p>A próxima geração do BMW M5 virá com motor híbrido plug-in, combinando um V8 biturbo com motor elétrico para mais de 700 cv.</p>
+                        <a href="#" class="btn-leia-mais">Leia mais →</a>
+                    </div>
+                </article>
+
+                <!-- Notícia 5 -->
+                <article class="noticia-card">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Mercedes" class="noticia-card-img">
+                    <div class="noticia-card-conteudo">
+                        <span class="noticia-categoria">Clássicos</span>
+                        <h3>Leilão de carros clássicos arrecada milhões</h3>
+                        <div class="noticia-meta">
+                            <span><i class="far fa-calendar"></i> 10/03/2024</span>
+                        </div>
+                        <p>Um leilão nos Estados Unidos vendeu raridades como uma Ferrari 250 GTO por mais de R$ 200 milhões. Veja os modelos mais valiosos.</p>
+                        <a href="#" class="btn-leia-mais">Leia mais →</a>
+                    </div>
+                </article>
+
+                <!-- Notícia 6 -->
+                <article class="noticia-card">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Carro voador" class="noticia-card-img">
+                    <div class="noticia-card-conteudo">
+                        <span class="noticia-categoria">Inovação</span>
+                        <h3>Carro voador recebe autorização para testes</h3>
+                        <div class="noticia-meta">
+                            <span><i class="far fa-calendar"></i> 09/03/2024</span>
+                        </div>
+                        <p>Uma startup recebeu autorização das autoridades para iniciar testes com seu carro voador elétrico. O veículo promete revolucionar a mobilidade urbana.</p>
+                        <a href="#" class="btn-leia-mais">Leia mais →</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter">
+                <h2>Receba as últimas notícias</h2>
+                <p>Cadastre-se e receba em primeira mão as novidades do mundo automotivo</p>
+                <form>
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <button type="submit">Inscrever-se</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- mesmo footer -->
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
+📄 7. Página de Contato (pages/contato.html)
+html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoInfo - Contato</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .contato-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contato-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 5px;
+        }
+        
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            width: 40px;
+        }
+        
+        .contato-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .btn-enviar {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;   
+            border-radius: 5px;
+            cursor: pointer;
+        }
